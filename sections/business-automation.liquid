@@ -1,0 +1,187 @@
+{{ 'business-automation.css' | asset_url | stylesheet_tag }}
+
+<section class="business-automation-section">
+  <div class="container">
+    <div class="cards-wrapper">
+      <!-- Social Media Marketing Card -->
+      <div class="automation-card card-blue">
+        <div class="card-content">
+          <h2 class="card-title">{{ section.settings.card1_title | default: 'Social media marketing, at your own pace.' }}</h2>
+          <p class="card-description">{{ section.settings.card1_description | default: "Reach new audiences, tell new stories, and take your business to new places with Kit—our free automated assistant. All on your own budget." }}</p>
+          <div class="card-signature">{{ section.settings.card1_signature | default: 'Kit' }}</div>
+        </div>
+        <div class="card-icon">
+          {% if section.settings.card1_icon %}
+            <img src="{{ section.settings.card1_icon | asset_url }}" alt="Social Media Icon">
+          {% else %}
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7V10C2 16 12 22 12 22S22 16 22 10V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Shop to Customers Card -->
+      <div class="automation-card card-orange">
+        <div class="card-content">
+          <h2 class="card-title">{{ section.settings.card2_title | default: 'From your shop to your customers\' hands, faster.' }}</h2>
+          <p class="card-description">{{ section.settings.card2_description | default: "Don't want to deal with inventory and shipping? Let Goods-as-a for you. Just choose the products you want to sell, and we'll send them to your customers directly when they order them. No need to prep, pack, and ship." }}</p>
+        </div>
+        <div class="card-icon">
+          {% if section.settings.card2_icon %}
+            <img src="{{ section.settings.card2_icon | asset_url }}" alt="Shipping Icon">
+          {% else %}
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 3H21V8L16 13H3V3H16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6.5 21C7.88071 21 9 19.8807 9 18.5C9 17.1193 7.88071 16 6.5 16C5.11929 16 4 17.1193 4 18.5C4 19.8807 5.11929 21 6.5 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17.5 21C18.8807 21 20 19.8807 20 18.5C20 17.1193 18.8807 16 17.5 16C16.1193 16 15 17.1193 15 18.5C15 19.8807 16.1193 21 17.5 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Automation Card -->
+      <div class="automation-card card-yellow">
+        <div class="card-content">
+          <h2 class="card-title">{{ section.settings.card3_title | default: 'Your next step? Automating your next steps.' }}</h2>
+          <p class="card-description">{{ section.settings.card3_description | default: "Get the more challenging parts of the to-do list to take care of themselves with Flow, our automated workflow organizer. Just set up the tasks you want it to handle—from auto-responding to customer concerns to syncing inventory." }}</p>
+        </div>
+        <div class="card-icon">
+          {% if section.settings.card3_icon %}
+            <img src="{{ section.settings.card3_icon | asset_url }}" alt="Automation Icon">
+          {% else %}
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3V12L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Arrow -->
+    <div class="navigation-arrow">
+      <svg width="60" height="40" viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 5L55 20L40 35M5 20H55" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- Decorative Elements -->
+    <div class="decorative-elements">
+      <div class="circle circle-1"></div>
+      <div class="circle circle-2"></div>
+      <div class="circle circle-3"></div>
+      <div class="circle circle-4"></div>
+      <div class="circle circle-5"></div>
+      <div class="stripe stripe-1"></div>
+      <div class="stripe stripe-2"></div>
+      <div class="stripe stripe-3"></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Business Automation",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Card 1 - Social Media"
+    },
+    {
+      "type": "text",
+      "id": "card1_title",
+      "label": "Card 1 Title",
+      "default": "Social media marketing, at your own pace."
+    },
+    {
+      "type": "textarea",
+      "id": "card1_description",
+      "label": "Card 1 Description",
+      "default": "Reach new audiences, tell new stories, and take your business to new places with Kit—our free automated assistant. All on your own budget."
+    },
+    {
+      "type": "text",
+      "id": "card1_signature",
+      "label": "Card 1 Signature",
+      "default": "Kit"
+    },
+    {
+      "type": "image_picker",
+      "id": "card1_icon",
+      "label": "Card 1 Icon"
+    },
+    {
+      "type": "header",
+      "content": "Card 2 - Shipping"
+    },
+    {
+      "type": "text",
+      "id": "card2_title",
+      "label": "Card 2 Title",
+      "default": "From your shop to your customers' hands, faster."
+    },
+    {
+      "type": "textarea",
+      "id": "card2_description",
+      "label": "Card 2 Description",
+      "default": "Don't want to deal with inventory and shipping? Let Goods-as-a for you. Just choose the products you want to sell, and we'll send them to your customers directly when they order them. No need to prep, pack, and ship."
+    },
+    {
+      "type": "image_picker",
+      "id": "card2_icon",
+      "label": "Card 2 Icon"
+    },
+    {
+      "type": "header",
+      "content": "Card 3 - Automation"
+    },
+    {
+      "type": "text",
+      "id": "card3_title",
+      "label": "Card 3 Title",
+      "default": "Your next step? Automating your next steps."
+    },
+    {
+      "type": "textarea",
+      "id": "card3_description",
+      "label": "Card 3 Description",
+      "default": "Get the more challenging parts of the to-do list to take care of themselves with Flow, our automated workflow organizer. Just set up the tasks you want it to handle—from auto-responding to customer concerns to syncing inventory."
+    },
+    {
+      "type": "image_picker",
+      "id": "card3_icon",
+      "label": "Card 3 Icon"
+    },
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Section padding top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Section padding bottom",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Business Automation"
+    }
+  ]
+}
+{% endschema %}
