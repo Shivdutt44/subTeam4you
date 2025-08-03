@@ -1,0 +1,343 @@
+/* Business Automation Section Styles */
+.business-automation-section {
+  background: linear-gradient(135deg, #2c5f5d 0%, #1a4846 100%);
+  padding: {{ section.settings.section_padding_top | default: 80 }}px 0 {{ section.settings.section_padding_bottom | default: 80 }}px;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.business-automation-section .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.cards-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.automation-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 40px 32px;
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.automation-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Color Variants */
+.card-blue {
+  background: linear-gradient(135deg, #9dd3d0 0%, #7bc4c1 100%);
+  border-top: 4px solid #5aa8a5;
+}
+
+.card-orange {
+  background: linear-gradient(135deg, #f4a688 0%, #e6956e 100%);
+  border-top: 4px solid #d67c57;
+}
+
+.card-yellow {
+  background: linear-gradient(135deg, #f7d794 0%, #f0c674 100%);
+  border-top: 4px solid #e6b85c;
+}
+
+.card-content {
+  flex: 1;
+}
+
+.card-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  color: #2c3e50;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.card-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #34495e;
+  margin-bottom: 32px;
+  font-weight: 400;
+}
+
+.card-signature {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #2c3e50;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.card-icon {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  background: rgba(44, 62, 80, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2c3e50;
+}
+
+.card-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.card-icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* Navigation Arrow */
+.navigation-arrow {
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  opacity: 0.8;
+}
+
+.navigation-arrow:hover {
+  opacity: 1;
+}
+
+/* Decorative Elements */
+.decorative-elements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  animation: float 6s ease-in-out infinite;
+}
+
+.circle-1 {
+  width: 80px;
+  height: 80px;
+  top: 10%;
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.circle-2 {
+  width: 60px;
+  height: 60px;
+  top: 20%;
+  left: 15%;
+  animation-delay: -2s;
+}
+
+.circle-3 {
+  width: 100px;
+  height: 100px;
+  top: 60%;
+  left: 8%;
+  animation-delay: -4s;
+}
+
+.circle-4 {
+  width: 40px;
+  height: 40px;
+  bottom: 20%;
+  left: 20%;
+  animation-delay: -1s;
+}
+
+.circle-5 {
+  width: 120px;
+  height: 120px;
+  bottom: 10%;
+  left: 2%;
+  animation-delay: -3s;
+}
+
+.stripe {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.15);
+  transform: rotate(45deg);
+  animation: slideStripe 8s linear infinite;
+}
+
+.stripe-1 {
+  width: 200px;
+  height: 8px;
+  bottom: 30%;
+  right: 15%;
+  animation-delay: 0s;
+}
+
+.stripe-2 {
+  width: 150px;
+  height: 6px;
+  bottom: 45%;
+  right: 25%;
+  animation-delay: -2s;
+}
+
+.stripe-3 {
+  width: 180px;
+  height: 10px;
+  bottom: 60%;
+  right: 10%;
+  animation-delay: -4s;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes slideStripe {
+  0% {
+    transform: rotate(45deg) translateX(-100px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(45deg) translateX(100px);
+    opacity: 0;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .cards-wrapper {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 500px;
+    margin: 0 auto 60px;
+  }
+  
+  .navigation-arrow {
+    position: static;
+    transform: none;
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+  }
+  
+  .navigation-arrow svg {
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .business-automation-section {
+    padding: 60px 0;
+    min-height: auto;
+  }
+  
+  .automation-card {
+    padding: 32px 24px;
+    min-height: 400px;
+  }
+  
+  .card-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+  
+  .card-description {
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+  
+  .card-signature {
+    font-size: 1.5rem;
+  }
+  
+  .decorative-elements .circle {
+    display: none;
+  }
+  
+  .decorative-elements .stripe {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .business-automation-section .container {
+    padding: 0 16px;
+  }
+  
+  .automation-card {
+    padding: 24px 20px;
+    min-height: 360px;
+  }
+  
+  .card-title {
+    font-size: 1.6rem;
+  }
+  
+  .card-description {
+    font-size: 0.9rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .automation-card,
+  .circle,
+  .stripe,
+  .navigation-arrow {
+    animation: none;
+    transition: none;
+  }
+  
+  .automation-card:hover {
+    transform: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .automation-card {
+    border: 2px solid #000;
+  }
+  
+  .card-title,
+  .card-description,
+  .card-signature {
+    color: #000;
+  }
+}
